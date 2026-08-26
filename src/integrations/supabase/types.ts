@@ -74,6 +74,42 @@ export type Database = {
         }
         Relationships: []
       }
+      package_enquiries: {
+        Row: {
+          company: string | null
+          created_at: string
+          email: string
+          id: string
+          message: string | null
+          name: string
+          package_slug: string | null
+          phone: string | null
+          tier_id: string | null
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          message?: string | null
+          name: string
+          package_slug?: string | null
+          phone?: string | null
+          tier_id?: string | null
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string | null
+          name?: string
+          package_slug?: string | null
+          phone?: string | null
+          tier_id?: string | null
+        }
+        Relationships: []
+      }
       projects: {
         Row: {
           client: string | null

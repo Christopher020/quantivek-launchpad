@@ -11,6 +11,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { TierRow } from "@/components/packages/TierRow";
+import { eyebrow, sectionHeading } from "@/components/packages/typography";
 import {
   EXCLUSIONS,
   PROCESS,
@@ -62,11 +63,6 @@ function tierOffer(tier: Tier, vertical: Vertical) {
 
   return { ...base, price: tier.priceNgn };
 }
-
-const sectionHeading =
-  "font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl";
-const eyebrow =
-  "font-sans text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground";
 
 export default function PackageDetail() {
   const { slug } = useParams<{ slug: string }>();

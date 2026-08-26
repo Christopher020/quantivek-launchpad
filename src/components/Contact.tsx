@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ScrollAnimation } from "./ScrollAnimation";
 import { useToast } from "@/hooks/use-toast";
+import { whatsappLink } from "@/lib/packages";
 
 export function Contact() {
   const { toast } = useToast();
@@ -39,8 +40,7 @@ export function Contact() {
     }));
   };
 
-  const whatsappNumber = "2347012528929"; // Replace with actual number
-  const whatsappMessage = encodeURIComponent("Hi Quantivek! I'm interested in discussing a project.");
+  const whatsappHref = whatsappLink("Hi Quantivek. I would like to discuss a project.");
 
   return (
     <section id="contact" className="section-padding">
@@ -132,11 +132,7 @@ export function Contact() {
                   asChild
                   className="bg-[#25D366] hover:bg-[#22c55e] text-white font-semibold px-6 py-6 rounded-xl w-full sm:w-auto"
                 >
-                  <a
-                    href={`https://wa.me/${+2347012528929}?text=${"Hi, I would love to inquire about "}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
                     <MessageCircle className="mr-2 h-5 w-5" />
                     Chat on WhatsApp
                   </a>

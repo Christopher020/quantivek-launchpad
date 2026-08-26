@@ -8,6 +8,7 @@ import quantivekLogo from "@/assets/quantivek-logo.png";
 
 const navLinks = [
   { name: "Services", href: "#services" },
+  { name: "Packages", href: "/packages" },
   { name: "Work", href: "#work" },
   { name: "Blog", href: "#blog" },
   { name: "About", href: "#about" },
@@ -50,15 +51,20 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors font-medium"
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const className =
+                "text-muted-foreground hover:text-foreground transition-colors font-medium";
+              // Route paths need a Link; the rest are same-page hash anchors.
+              return link.href.startsWith("/") ? (
+                <Link key={link.name} to={link.href} className={className}>
+                  {link.name}
+                </Link>
+              ) : (
+                <a key={link.name} href={link.href} className={className}>
+                  {link.name}
+                </a>
+              );
+            })}
           </div>
 
           {/* Desktop CTA */}
@@ -95,16 +101,29 @@ export function Navbar() {
             className="md:hidden bg-background border-b border-border"
           >
             <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-foreground font-medium py-2 hover:text-accent transition-colors"
-                >
-                  {link.name}
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                const className =
+                  "text-foreground font-medium py-2 hover:text-accent transition-colors";
+                return link.href.startsWith("/") ? (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className={className}
+                  >
+                    {link.name}
+                  </Link>
+                ) : (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className={className}
+                  >
+                    {link.name}
+                  </a>
+                );
+              })}
               <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold w-full mt-2">
                 <a href="#contact" onClick={() => setIsOpen(false)}>
                   Book a Call
