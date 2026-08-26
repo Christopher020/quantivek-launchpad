@@ -10,6 +10,18 @@
     <link rel="canonical" href="https://www.quantivek.com/" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
+    <!--
+      Loaded here rather than via @import in index.css: an @import placed after the
+      @tailwind directives is stripped from the production bundle, so the faces
+      never reached the browser. A head link also avoids the CSS-import waterfall.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+
     <!-- Open Graph -->
     <meta property="og:title" content="Quantivek | High-Converting Software for Startups & SMEs" />
     <meta property="og:description" content="Custom web applications, mobile apps, and digital solutions that transform your vision into reality." />

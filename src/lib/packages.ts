@@ -24,7 +24,8 @@ export type Vertical = {
   faq: { q: string; a: string }[];
 };
 
-export const WHATSAPP_NUMBER = "2340000000000"; // TODO: replace with the real Quantivek WhatsApp Business number
+// Shared with the homepage contact section so there is a single source of truth.
+export const WHATSAPP_NUMBER = "2347012528929";
 
 const nairaFormatter = new Intl.NumberFormat("en-NG", {
   style: "currency",
@@ -32,22 +33,22 @@ const nairaFormatter = new Intl.NumberFormat("en-NG", {
   maximumFractionDigits: 0,
 });
 
-const usdFormatter = new Intl.NumberFormat("en-NG", {
+const usdFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
   maximumFractionDigits: 0,
 });
 
-export function formatNgn(value: number) {
-  return nairaFormatter.format(value);
+export function formatNaira(amount: number) {
+  return nairaFormatter.format(amount);
 }
 
-export function formatUsd(value: number) {
-  return usdFormatter.format(value);
+export function formatUsd(amount: number) {
+  return usdFormatter.format(amount);
 }
 
 export function formatTierPrice(tier: Pick<Tier, "priceNgn" | "showExact" | "isMonthly">) {
-  const base = formatNgn(tier.priceNgn);
+  const base = formatNaira(tier.priceNgn);
   const withPrefix = tier.showExact ? base : `from ${base}`;
   return tier.isMonthly ? `${withPrefix} / month` : withPrefix;
 }
@@ -645,6 +646,29 @@ export function getVertical(slug?: string) {
   return VERTICALS.find((v) => v.slug === slug);
 }
 
+export const PACKAGE_SLUGS = VERTICALS.map((v) => v.slug);
+
+/**
+ * Lowest one-off engagement price in a vertical, used for the "from" figure on
+ * the homepage cards. Monthly retainers are excluded — a recurring fee is not an
+ * entry price for a build. The figure returned is always one of the tier prices
+ * as written in this file; nothing is averaged, discounted or derived.
+ */
+export function entryPriceNgn(vertical: Vertical) {
+  const oneOff = vertical.tiers.filter((t) => !t.isMonthly);
+  return Math.min(...(oneOff.length ? oneOff : vertical.tiers).map((t) => t.priceNgn));
+}
+
 export function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export function tierEnquiryPath(verticalSlug: string, tierId: string) {
+  return `/contact?package=${encodeURIComponent(verticalSlug)}&tier=${encodeURIComponent(tierId)}`;
+}
+
+export function tierWhatsappLink(vertical: Vertical, tier: Tier) {
+  return whatsappLink(
+    `Hi Quantivek. I would like to enquire about the ${tier.name} package under ${vertical.name}.`,
+  );
 }
