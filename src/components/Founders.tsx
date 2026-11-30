@@ -1,77 +1,101 @@
-import { Lightbulb, Hammer, Rocket, TrendingUp, ArrowRight } from "lucide-react";
+import { ArrowRight, Hammer, Lightbulb, Rocket, TrendingUp } from "lucide-react";
+import { motion } from "framer-motion";
 import { ScrollAnimation } from "./ScrollAnimation";
+import { SectionHeading } from "./design/SectionHeading";
+import { SignalLines } from "./design/SignalLines";
+import { Wave } from "./design/Wave";
 
 const journey = [
-  { icon: Lightbulb, title: "Shape the idea", body: "Product strategy, scope and a clear build plan your investors can read." },
-  { icon: Hammer, title: "Build the MVP", body: "A web or mobile product built fast, on a stack that won't need rewriting." },
+  { icon: Lightbulb, title: "Shape the idea", body: "Product strategy, scope and a build plan your investors can read." },
+  { icon: Hammer, title: "Build the MVP", body: "Web or mobile, built fast on a stack that won't need rewriting." },
   { icon: Rocket, title: "Launch", body: "Payments, hosting, app stores, analytics and go-live support." },
   { icon: TrendingUp, title: "Scale", body: "New features, performance, security and a team that grows with you." },
 ];
 
 const offers = [
   { title: "MVP sprints", body: "A focused build to get your first version in front of customers and investors." },
-  { title: "Technical partner", body: "Senior engineering embedded in your startup — architecture, code and DevOps — without hiring a full in-house team." },
-  { title: "Product rescue", body: "Stuck with an unfinished build, a no-code prototype or a team that left? We audit, fix and finish it." },
+  { title: "Technical partner", body: "Senior engineering embedded in your startup — architecture, code and DevOps — without a full in-house team." },
+  { title: "Product rescue", body: "Unfinished build, no-code prototype or a team that left? We audit, fix and finish it." },
   { title: "Tech audits", body: "An honest review of your code, infrastructure and costs, with a clear plan of what to fix first." },
 ];
 
 export function Founders() {
   return (
-    <section id="founders" className="section-padding">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
-          <ScrollAnimation className="lg:col-span-2" direction="right">
-            <span className="text-accent font-semibold text-sm uppercase tracking-wider">For founders</span>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mt-3 mb-6">
-              You bring the idea. <span className="gradient-text">We help you bring it to life.</span>
-            </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              Many great products never launch because the founder has no technical team. Quantivek works as your
-              technical partner — from a rough idea to a live product with real users, and beyond.
+    <section id="founders" className="relative">
+      <Wave fromClass="bg-background" toClass="fill-ink" backClass="fill-accent/30" />
+      <div className="relative overflow-hidden bg-ink pb-24 pt-8 text-white md:pb-32">
+        <SignalLines className="opacity-60" />
+        <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            dark
+            eyebrow="For founders"
+            title={
+              <>
+                You bring the idea. <span className="text-sun">We help you bring it to life.</span>
+              </>
+            }
+            lead="Many great products never launch because the founder has no technical team. We work as your technical partner — from a rough idea to a live product with real users, and beyond."
+          />
+
+          {/* journey with a line that draws itself across the steps */}
+          <div className="relative">
+            <svg aria-hidden viewBox="0 0 1000 40" preserveAspectRatio="none" className="absolute left-0 top-6 hidden h-10 w-full md:block">
+              <motion.path
+                d="M20 20 C 180 0, 320 40, 500 20 S 820 0, 980 20"
+                fill="none"
+                stroke="hsl(var(--sun))"
+                strokeWidth="2"
+                strokeDasharray="6 8"
+                vectorEffect="non-scaling-stroke"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 1.6, ease: "easeInOut" }}
+              />
+            </svg>
+            <ol className="relative grid gap-6 md:grid-cols-4">
+              {journey.map((step, i) => (
+                <ScrollAnimation key={step.title} delay={i * 0.12}>
+                  <li>
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent shadow-[0_10px_30px_-8px_hsl(var(--accent))]">
+                      <step.icon className="h-6 w-6" />
+                    </span>
+                    <p className="mt-5 font-mono text-xs uppercase tracking-widest text-sun">Step 0{i + 1}</p>
+                    <h3 className="mt-1 font-display text-xl font-semibold">{step.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-white/65">{step.body}</p>
+                  </li>
+                </ScrollAnimation>
+              ))}
+            </ol>
+          </div>
+
+          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {offers.map((o, i) => (
+              <ScrollAnimation key={o.title} delay={i * 0.08}>
+                <div className="h-full rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-sun/40 hover:bg-white/[0.07]">
+                  <h3 className="font-display text-lg font-semibold">{o.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">{o.body}</p>
+                </div>
+              </ScrollAnimation>
+            ))}
+          </div>
+
+          <ScrollAnimation className="mt-12 flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-accent to-[hsl(290_80%_55%)] p-8 md:flex-row md:items-center">
+            <p className="max-w-2xl text-lg">
+              <strong className="font-display">We've done it ourselves.</strong> We took our own idea, VndlyStack, from
+              concept to a live, award-winning platform — and we bring that founder experience to your product.
             </p>
-            <div className="rounded-2xl bg-accent/10 border border-accent/20 p-5 text-foreground mb-8">
-              <strong>We've done it ourselves.</strong> We took our own idea, VndlyStack, from concept to a live,
-              award-winning platform — and we bring that founder experience to your product.
-            </div>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-accent-foreground font-semibold hover:opacity-90 transition-opacity"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-ink transition-transform hover:-translate-y-0.5"
             >
               Talk to us about your idea
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </ScrollAnimation>
-
-          <div className="lg:col-span-3 space-y-8">
-            <div className="grid sm:grid-cols-2 gap-4">
-              {journey.map((step, i) => (
-                <ScrollAnimation key={step.title} delay={i * 0.08}>
-                  <div className="h-full rounded-2xl bg-foreground text-background p-6 dark:bg-card dark:text-foreground dark:border dark:border-border">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground text-sm font-bold">
-                        {i + 1}
-                      </span>
-                      <step.icon className="h-5 w-5 opacity-70" />
-                    </div>
-                    <h3 className="font-display text-lg font-semibold mb-1">{step.title}</h3>
-                    <p className="text-sm opacity-75 leading-relaxed">{step.body}</p>
-                  </div>
-                </ScrollAnimation>
-              ))}
-            </div>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {offers.map((offer, i) => (
-                <ScrollAnimation key={offer.title} delay={i * 0.08}>
-                  <div className="h-full rounded-2xl border border-border border-l-4 border-l-accent bg-card p-6">
-                    <h3 className="font-display text-lg font-semibold text-foreground mb-1">{offer.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{offer.body}</p>
-                  </div>
-                </ScrollAnimation>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
+      <Wave fromClass="bg-ink" toClass="fill-background" flip />
     </section>
   );
 }

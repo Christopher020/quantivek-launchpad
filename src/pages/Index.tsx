@@ -1,12 +1,13 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { Services } from "@/components/Services";
+import { Capabilities } from "@/components/Capabilities";
+import { Marquee } from "@/components/design/Marquee";
+import { MotionConfig } from "framer-motion";
 import { Problems } from "@/components/Problems";
 import { Founders } from "@/components/Founders";
 import { VndlyStackSection } from "@/components/VndlyStackSection";
 import { Process } from "@/components/Process";
 import { PackagesSection } from "@/components/packages/PackagesSection";
-import { Infrastructure } from "@/components/Infrastructure";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { BlogSection } from "@/components/BlogSection";
 import { About } from "@/components/About";
@@ -17,6 +18,7 @@ import { SEO } from "@/components/SEO";
 
 const Index = () => {
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-background">
       <SEO
         title="Quantivek | Websites, Mobile Apps & Software for Businesses and Founders"
@@ -43,22 +45,23 @@ const Index = () => {
           ],
         }}
       />
-      <Navbar />
+      <Navbar overDark />
       <Hero />
+      <Marquee />
       <Problems />
-      <Services />
+      <Capabilities />
       <Founders />
       <ProjectsSection />
       <VndlyStackSection />
-      <Infrastructure />
-      <PackagesSection />
       <Process />
+      <PackagesSection />
       <About />
       <BlogSection />
       <NewsletterSubscribe />
       <Contact />
       <Footer />
     </div>
+    </MotionConfig>
   );
 };
 

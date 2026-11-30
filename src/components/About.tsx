@@ -1,59 +1,81 @@
-import { Rocket, Layers, Award, Globe } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useInView } from "framer-motion";
 import { COMPANY } from "@/lib/company";
 import { ScrollAnimation } from "./ScrollAnimation";
+import { SectionHeading } from "./design/SectionHeading";
+
+function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    let frame = 0;
+    const total = 30;
+    const id = window.setInterval(() => {
+      frame += 1;
+      setN(Math.round((to * frame) / total));
+      if (frame >= total) window.clearInterval(id);
+    }, 30);
+    return () => window.clearInterval(id);
+  }, [inView, to]);
+  return (
+    <span ref={ref}>
+      {n}
+      {suffix}
+    </span>
+  );
+}
 
 const stats = [
-  { icon: Rocket, value: "5", label: "Live client & product launches" },
-  { icon: Layers, value: "8", label: "Service lines under one roof" },
-  { icon: Award, value: "3rd", label: "BoazSpring pitch award, 2026" },
-  { icon: Globe, value: "Global", label: "Lagos HQ, clients anywhere" },
+  { node: <CountUp to={5} />, label: "Live client & product launches" },
+  { node: <CountUp to={8} />, label: "Service lines under one roof" },
+  { node: <CountUp to={3} suffix="rd" />, label: "BoazSpring pitch award, 2026" },
+  { node: "Global", label: "Lagos HQ, clients anywhere" },
 ];
 
 export function About() {
   return (
-    <section id="about" className="section-padding bg-secondary/30">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Content */}
-          <ScrollAnimation direction="right">
-            <span className="text-accent font-semibold text-sm uppercase tracking-wider">About Quantivek</span>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mt-3 mb-6">
-              We build the software that runs your business —{" "}
-              <span className="gradient-text">and keep it running.</span>
-            </h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
-              <p>
-                Quantivek Global Limited is a Lagos-headquartered software and IT infrastructure company serving businesses and founders in Nigeria and beyond. We combine product engineering with hands-on cloud and DevOps, so what we build is deployed, secured and supported — not just designed and handed over.
-              </p>
-              <p>
-                From websites and mobile apps to business systems, SaaS products and full IT infrastructure — server rooms, networks, CCTV, access control and Starlink — we deliver technology that works in the real world.
-              </p>
-              <p className="text-sm">
-                {COMPANY.name} · RC {COMPANY.rcNumber}
-              </p>
-            </div>
-          </ScrollAnimation>
-
-          {/* Stats Grid */}
-          <ScrollAnimation direction="left" delay={0.2}>
-            <div className="grid grid-cols-2 gap-4 sm:gap-6">
-              {stats.map((stat, index) => (
-                <div
-                  key={stat.label}
-                  className="bg-card rounded-2xl p-6 sm:p-8 border border-border text-center card-hover"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-4">
-                    <stat.icon className="w-6 h-6 text-accent" />
-                  </div>
-                  <div className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-1">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm text-muted-foreground">{stat.label}</div>
-                </div>
-              ))}
-            </div>
+    <section id="about" className="section-padding">
+      <div className="container mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+        <div>
+          <SectionHeading
+            eyebrow="About Quantivek"
+            title="We build the software that runs your business — and keep it running."
+            className="mb-6 md:mb-6"
+          />
+          <ScrollAnimation className="space-y-4 leading-relaxed text-muted-foreground">
+            <p>
+              {COMPANY.name} is a Lagos-headquartered software and IT infrastructure company serving businesses and
+              founders in Nigeria and beyond. We combine product engineering with hands-on cloud and DevOps, so what we
+              build is deployed, secured and supported — not just designed and handed over.
+            </p>
+            <p>
+              From websites and mobile apps to business systems, SaaS products and full IT infrastructure, we deliver
+              technology that works in the real world.
+            </p>
+            <p className="pt-2 font-mono text-xs uppercase tracking-widest text-foreground/60">
+              {COMPANY.name} · RC {COMPANY.rcNumber}
+            </p>
           </ScrollAnimation>
         </div>
+
+        <ScrollAnimation direction="left" delay={0.15}>
+          <dl className="grid grid-cols-2 overflow-hidden rounded-3xl border border-border">
+            {stats.map((s, i) => (
+              <div
+                key={s.label}
+                className={`p-8 ${i % 2 === 0 ? "border-r border-border" : ""} ${i < 2 ? "border-b border-border" : ""} ${
+                  i === 0 ? "bg-ink text-white" : ""
+                }`}
+              >
+                <dt className="sr-only">{s.label}</dt>
+                <dd className={`font-display text-4xl font-bold sm:text-5xl ${i === 0 ? "text-sun" : "text-foreground"}`}>{s.node}</dd>
+                <dd className={`mt-2 text-sm ${i === 0 ? "text-white/70" : "text-muted-foreground"}`}>{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </ScrollAnimation>
       </div>
     </section>
   );

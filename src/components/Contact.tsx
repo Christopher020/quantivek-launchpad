@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ScrollAnimation } from "./ScrollAnimation";
+import { SectionHeading } from "./design/SectionHeading";
 import { useToast } from "@/hooks/use-toast";
 import { whatsappLink } from "@/lib/packages";
 import { supabase } from "@/integrations/supabase/client";
@@ -64,16 +65,16 @@ export function Contact() {
   return (
     <section id="contact" className="section-padding">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollAnimation className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-accent font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mt-3 mb-6">
-            Let's build what your business{" "}
-            <span className="gradient-text">needs next.</span>
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            Whether you run a growing business or you're a founder with an idea, tell us where you are today. We'll show you exactly how to get where you want to be — and what it will cost.
-          </p>
-        </ScrollAnimation>
+        <SectionHeading
+          align="center"
+          eyebrow="Get in touch"
+          title={
+            <>
+              Let's build what your business <span className="gradient-text">needs next.</span>
+            </>
+          }
+          lead="Whether you run a growing business or you're a founder with an idea, tell us where you are today. We'll show you exactly how to get where you want to be — and what it will cost."
+        />
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           {/* Contact Form */}
