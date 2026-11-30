@@ -29,7 +29,7 @@ export function ProjectsSection() {
         <div className="container mx-auto px-4 text-center">
           <div className="animate-pulse space-y-4">
             <div className="h-8 bg-secondary rounded w-64 mx-auto" />
-            <div className="h-4 bg-secondary rounded w-96 mx-auto" />
+            <div className="h-4 bg-secondary rounded w-96 max-w-full mx-auto" />
           </div>
         </div>
       </section>

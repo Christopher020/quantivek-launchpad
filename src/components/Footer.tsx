@@ -1,5 +1,7 @@
 import { Github, Linkedin, Twitter } from "lucide-react";
 import quantivekLogo from "@/assets/quantivek-logo.png";
+import { COMPANY } from "@/lib/company";
+import { whatsappLink } from "@/lib/packages";
 
 const footerLinks = [
   {
@@ -7,6 +9,8 @@ const footerLinks = [
     links: [
       { name: "About", href: "#about" },
       { name: "Services", href: "#services" },
+      { name: "For Founders", href: "#founders" },
+      { name: "VndlyStack", href: "#product" },
       { name: "Packages", href: "/packages" },
       { name: "Work", href: "#work" },
       { name: "Contact", href: "#contact" },
@@ -50,8 +54,18 @@ export function Footer() {
               />
             </a>
             <p className="text-muted-foreground max-w-sm mb-6">
-              Building high-converting software solutions for startups and SMEs. Let's transform your digital vision into reality.
+              Software that helps businesses sell more, run smarter and grow — and the technical partner founders need to launch.
             </p>
+            <address className="not-italic text-sm text-muted-foreground space-y-1 mb-6">
+              <div>{COMPANY.address}</div>
+              <div>
+                <a href={COMPANY.phoneHref} className="hover:text-foreground">{COMPANY.phoneDisplay}</a>
+                {" · WhatsApp "}
+                <a href={whatsappLink("Hi Quantivek. I would like to discuss a project.")} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">{COMPANY.whatsappDisplay}</a>
+                {" · "}
+                <a href={`mailto:${COMPANY.email}`} className="hover:text-foreground">{COMPANY.email}</a>
+              </div>
+            </address>
             <div className="flex items-center gap-3">
               {socialLinks.map((social) => (
                 <a
@@ -91,7 +105,7 @@ export function Footer() {
         {/* Bottom */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Quantivek. All rights reserved.
+            © {new Date().getFullYear()} {COMPANY.name} · RC {COMPANY.rcNumber}. All rights reserved.
           </p>
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
             <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
