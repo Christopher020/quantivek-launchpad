@@ -36,6 +36,11 @@
 
     --radius: 0.75rem;
 
+    /* Brand surfaces shared with VndlyStack */
+    --ink: 262 72% 9%;
+    --lilac: 266 100% 97%;
+    --sun: 44 100% 68%;
+
     /* Custom tokens */
     --gradient-primary: linear-gradient(135deg, hsl(270 100% 50%) 0%, hsl(280 90% 60%) 100%);
     --gradient-accent: linear-gradient(135deg, hsl(270 100% 50%) 0%, hsl(290 80% 60%) 100%);
@@ -132,6 +137,19 @@
 
   .glow-effect {
     box-shadow: var(--shadow-glow);
+  }
+
+  .eyebrow-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-accent;
+  }
+
+  .eyebrow-pill-dark {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-sun;
+  }
+
+  .grain {
+    background-image: radial-gradient(hsl(0 0% 100% / 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 
   .section-padding {

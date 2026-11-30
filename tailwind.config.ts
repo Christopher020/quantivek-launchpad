@@ -20,6 +20,9 @@ export default {
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       colors: {
+        ink: "hsl(var(--ink))",
+        lilac: "hsl(var(--lilac))",
+        sun: "hsl(var(--sun))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -70,6 +73,9 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
+        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
+        float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-10px)" } },
+        drift: { "0%,100%": { transform: "translateX(0)" }, "50%": { transform: "translateX(-40px)" } },
         "accordion-down": {
           from: { height: "0" },
           to: { height: "var(--radix-accordion-content-height)" },
@@ -100,6 +106,9 @@ export default {
         },
       },
       animation: {
+        marquee: "marquee 40s linear infinite",
+        float: "float 6s ease-in-out infinite",
+        drift: "drift 18s ease-in-out infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-up": "fade-up 0.6s ease-out forwards",

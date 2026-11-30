@@ -1,5 +1,7 @@
-import { Github, Linkedin, Twitter } from "lucide-react";
-import quantivekLogo from "@/assets/quantivek-logo.png";
+import { ArrowRight, Github, Linkedin, Twitter } from "lucide-react";
+import quantivekIcon from "@/assets/quantivek-icon.png";
+import quantivekWordWhite from "@/assets/quantivek-word-white.png";
+import { SignalLines } from "./design/SignalLines";
 import { COMPANY } from "@/lib/company";
 import { whatsappLink } from "@/lib/packages";
 
@@ -41,29 +43,39 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-secondary/50 border-t border-border">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <footer className="relative overflow-hidden bg-ink text-white">
+      <SignalLines className="opacity-40" />
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
+        <div className="mb-16 flex flex-col items-start justify-between gap-8 border-b border-white/10 pb-16 md:flex-row md:items-end">
+          <h2 className="max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.02em] sm:text-5xl md:text-6xl">
+            Have a project or an idea? <span className="text-sun">Let's talk.</span>
+          </h2>
+          <a
+            href="#contact"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-sun px-8 py-4 font-semibold text-ink transition-transform hover:-translate-y-0.5"
+          >
+            Book a free call
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </a>
+        </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <a href="#" className="flex items-center gap-2 mb-4">
-              <img 
-                src={quantivekLogo} 
-                alt="Quantivek Logo" 
-                className="h-10 w-auto"
-              />
+            <a href="#" className="mb-5 flex items-center gap-2.5">
+              <img src={quantivekIcon} alt="" className="h-10 w-auto" />
+              <img src={quantivekWordWhite} alt="Quantivek" className="h-4 w-auto" />
             </a>
-            <p className="text-muted-foreground max-w-sm mb-6">
+            <p className="text-white/60 max-w-sm mb-6">
               Software that helps businesses sell more, run smarter and grow — and the technical partner founders need to launch.
             </p>
-            <address className="not-italic text-sm text-muted-foreground space-y-1 mb-6">
+            <address className="not-italic text-sm text-white/60 space-y-1 mb-6">
               <div>{COMPANY.address}</div>
               <div>
-                <a href={COMPANY.phoneHref} className="hover:text-foreground">{COMPANY.phoneDisplay}</a>
+                <a href={COMPANY.phoneHref} className="hover:text-white">{COMPANY.phoneDisplay}</a>
                 {" · WhatsApp "}
-                <a href={whatsappLink("Hi Quantivek. I would like to discuss a project.")} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">{COMPANY.whatsappDisplay}</a>
+                <a href={whatsappLink("Hi Quantivek. I would like to discuss a project.")} target="_blank" rel="noopener noreferrer" className="hover:text-white">{COMPANY.whatsappDisplay}</a>
                 {" · "}
-                <a href={`mailto:${COMPANY.email}`} className="hover:text-foreground">{COMPANY.email}</a>
+                <a href={`mailto:${COMPANY.email}`} className="hover:text-white">{COMPANY.email}</a>
               </div>
             </address>
             <div className="flex items-center gap-3">
@@ -73,7 +85,7 @@ export function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-accent/10 transition-colors"
+                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-ink hover:bg-sun transition-colors"
                   aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5" />
@@ -85,13 +97,13 @@ export function Footer() {
           {/* Links */}
           {footerLinks.map((group) => (
             <div key={group.title}>
-              <h4 className="font-display font-semibold text-foreground mb-4">{group.title}</h4>
+              <h4 className="font-display font-semibold text-white mb-4">{group.title}</h4>
               <ul className="space-y-3">
                 {group.links.map((link) => (
                   <li key={link.name}>
                     <a
                       href={link.href}
-                      className="text-muted-foreground hover:text-foreground transition-colors"
+                      className="text-white/60 hover:text-sun transition-colors"
                     >
                       {link.name}
                     </a>
@@ -103,13 +115,13 @@ export function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
+        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-white/50">
             © {new Date().getFullYear()} {COMPANY.name} · RC {COMPANY.rcNumber}. All rights reserved.
           </p>
-          <div className="flex items-center gap-6 text-sm text-muted-foreground">
-            <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-foreground transition-colors">Terms of Service</a>
+          <div className="flex items-center gap-6 text-sm text-white/50">
+            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
           </div>
         </div>
       </div>
