@@ -1,6 +1,10 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
+import { Problems } from "@/components/Problems";
+import { Founders } from "@/components/Founders";
+import { VndlyStackSection } from "@/components/VndlyStackSection";
+import { Process } from "@/components/Process";
 import { PackagesSection } from "@/components/packages/PackagesSection";
 import { Infrastructure } from "@/components/Infrastructure";
 import { ProjectsSection } from "@/components/ProjectsSection";
@@ -15,17 +19,19 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Quantivek | High-Converting Software for Startups & SMEs"
-        description="Quantivek builds custom web applications, mobile apps, and scalable SaaS products for startups and SMEs. Transform your vision and accelerate growth."
+        title="Quantivek | Websites, Mobile Apps & Software for Businesses and Founders"
+        description="Quantivek builds websites, mobile apps, online stores and business software, and partners with founders to launch tech products. Lagos HQ, clients worldwide."
         canonical="/"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "ProfessionalService",
-          name: "Quantivek",
+          name: "Quantivek Global Limited",
           url: "https://www.quantivek.com",
           description:
-            "Quantivek builds high-converting web, mobile, and SaaS software for startups and SMEs.",
-          areaServed: "NG",
+            "Quantivek builds websites, mobile apps, online stores and business software, and is the technical partner founders need to launch tech products.",
+          areaServed: "Worldwide",
+          telephone: "+2349132549348",
+          email: "info@quantivek.com",
           address: {
             "@type": "PostalAddress",
             addressLocality: "Lagos",
@@ -39,12 +45,16 @@ const Index = () => {
       />
       <Navbar />
       <Hero />
+      <Problems />
       <Services />
+      <Founders />
+      <ProjectsSection />
+      <VndlyStackSection />
       <Infrastructure />
       <PackagesSection />
-      <ProjectsSection />
-      <BlogSection />
+      <Process />
       <About />
+      <BlogSection />
       <NewsletterSubscribe />
       <Contact />
       <Footer />

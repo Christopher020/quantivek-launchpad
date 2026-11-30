@@ -48,10 +48,10 @@ export function Services() {
         <ScrollAnimation className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-accent font-semibold text-sm uppercase tracking-wider">What We Do</span>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mt-3 mb-6">
-            Solutions That Drive Results
+            What we build
           </h2>
           <p className="text-lg text-muted-foreground">
-            We combine technical excellence with business acumen to deliver software that not only works flawlessly but also drives measurable growth.
+            Websites, mobile apps, online stores and business software — designed, built, deployed and supported by one team.
           </p>
         </ScrollAnimation>
 

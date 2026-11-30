@@ -1,11 +1,12 @@
-import { Users, Award, Clock, Heart } from "lucide-react";
+import { Rocket, Layers, Award, Globe } from "lucide-react";
+import { COMPANY } from "@/lib/company";
 import { ScrollAnimation } from "./ScrollAnimation";
 
 const stats = [
-  { icon: Users, value: "50+", label: "Happy Clients" },
-  { icon: Award, value: "100+", label: "Projects Delivered" },
-  { icon: Clock, value: "5+", label: "Years Experience" },
-  { icon: Heart, value: "98%", label: "Client Satisfaction" },
+  { icon: Rocket, value: "5", label: "Live client & product launches" },
+  { icon: Layers, value: "8", label: "Service lines under one roof" },
+  { icon: Award, value: "3rd", label: "BoazSpring pitch award, 2026" },
+  { icon: Globe, value: "Global", label: "Lagos HQ, clients anywhere" },
 ];
 
 export function About() {
@@ -17,15 +18,18 @@ export function About() {
           <ScrollAnimation direction="right">
             <span className="text-accent font-semibold text-sm uppercase tracking-wider">About Quantivek</span>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mt-3 mb-6">
-              Your Partner in{" "}
-              <span className="gradient-text">Digital Innovation and SaaS Solutions</span>
+              We build the software that runs your business —{" "}
+              <span className="gradient-text">and keep it running.</span>
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Quantivek Global is a forward-thinking technology company dedicated to helping startups, SMEs, schools, and enterprises achieve their digital and infrastructure ambitions. We specialize in custom software development, SaaS products, and full IT infrastructure setup — from server rooms and computer labs to CCTV, access control, and Starlink installation.
+                Quantivek Global Limited is a Lagos-headquartered software and IT infrastructure company serving businesses and founders in Nigeria and beyond. We combine product engineering with hands-on cloud and DevOps, so what we build is deployed, secured and supported — not just designed and handed over.
               </p>
               <p>
-                From concept to completion, we deliver technology that works in the real world.
+                From websites and mobile apps to business systems, SaaS products and full IT infrastructure — server rooms, networks, CCTV, access control and Starlink — we deliver technology that works in the real world.
+              </p>
+              <p className="text-sm">
+                {COMPANY.name} · RC {COMPANY.rcNumber}
               </p>
             </div>
           </ScrollAnimation>

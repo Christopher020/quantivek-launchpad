@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { Send, MessageCircle, Mail, MapPin } from "lucide-react";
+import { Send, MessageCircle, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ScrollAnimation } from "./ScrollAnimation";
 import { useToast } from "@/hooks/use-toast";
 import { whatsappLink } from "@/lib/packages";
+import { supabase } from "@/integrations/supabase/client";
+import { COMPANY } from "@/lib/company";
 
 export function Contact() {
   const { toast } = useToast();
@@ -13,6 +15,7 @@ export function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     company: "",
     message: "",
   });
@@ -20,17 +23,33 @@ export function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    
-    toast({
-      title: "Message sent!",
-      description: "We'll get back to you within 24 hours.",
-    });
-    
-    setFormData({ name: "", email: "", company: "", message: "" });
-    setIsSubmitting(false);
+
+    try {
+      // Stored in the same admin-only table as package enquiries; package_slug
+      // and tier_id stay null for a general enquiry.
+      const { error } = await supabase.from("package_enquiries").insert({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim() || null,
+        company: formData.company.trim() || null,
+        message: formData.message.trim() || null,
+      });
+      if (error) throw error;
+
+      toast({
+        title: "Message sent",
+        description: "We'll get back to you within one working day.",
+      });
+      setFormData({ name: "", email: "", phone: "", company: "", message: "" });
+    } catch (err) {
+      toast({
+        title: "That did not send",
+        description: "Please try again, or reach us on WhatsApp or by email instead.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -48,11 +67,11 @@ export function Contact() {
         <ScrollAnimation className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-accent font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mt-3 mb-6">
-            Let's Build Something{" "}
-            <span className="gradient-text">Amazing Together</span>
+            Let's build what your business{" "}
+            <span className="gradient-text">needs next.</span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            Ready to transform your ideas into reality? Book a free 30-minute consultation and let's discuss how we can help grow your business.
+            Whether you run a growing business or you're a founder with an idea, tell us where you are today. We'll show you exactly how to get where you want to be — and what it will cost.
           </p>
         </ScrollAnimation>
 
@@ -84,6 +103,14 @@ export function Contact() {
                   />
                 </div>
                 <Input
+                  name="phone"
+                  type="tel"
+                  placeholder="Phone / WhatsApp (Optional)"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  className="bg-background"
+                />
+                <Input
                   name="company"
                   placeholder="Company Name (Optional)"
                   value={formData.company}
@@ -92,7 +119,7 @@ export function Contact() {
                 />
                 <Textarea
                   name="message"
-                  placeholder="Tell us about your project..."
+                  placeholder="Tell us about your business or idea, and what you need..."
                   value={formData.message}
                   onChange={handleChange}
                   required
@@ -126,7 +153,7 @@ export function Contact() {
                   Prefer a quick chat?
                 </h3>
                 <p className="text-muted-foreground mb-6">
-                  Send us a message on WhatsApp and we'll respond within a few hours.
+                  Send us a message on WhatsApp at {COMPANY.whatsappDisplay} and we'll respond within a few hours.
                 </p>
                 <Button
                   asChild
@@ -147,8 +174,19 @@ export function Contact() {
                   </div>
                   <div>
                     <h4 className="font-medium text-foreground">Email Us</h4>
-                    <a href="mailto:info@quantivek.com" className="text-muted-foreground hover:text-accent transition-colors">
-                      info@quantivek.com
+                    <a href={`mailto:${COMPANY.email}`} className="text-muted-foreground hover:text-accent transition-colors">
+                      {COMPANY.email}
+                    </a>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-5 h-5 text-accent" />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-foreground">Call Us</h4>
+                    <a href={COMPANY.phoneHref} className="text-muted-foreground hover:text-accent transition-colors">
+                      {COMPANY.phoneDisplay}
                     </a>
                   </div>
                 </div>
@@ -158,7 +196,7 @@ export function Contact() {
                   </div>
                   <div>
                     <h4 className="font-medium text-foreground">Location</h4>
-                    <p className="text-muted-foreground">Lagos, Nigeria</p>
+                    <p className="text-muted-foreground">{COMPANY.address}</p>
                   </div>
                 </div>
               </div>

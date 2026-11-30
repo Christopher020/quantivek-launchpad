@@ -25,6 +25,7 @@ export type Vertical = {
 };
 
 // Shared with the homepage contact section so there is a single source of truth.
+// Keep in sync with COMPANY.whatsappDisplay in src/lib/company.ts
 export const WHATSAPP_NUMBER = "2347012528929";
 
 const nairaFormatter = new Intl.NumberFormat("en-NG", {
