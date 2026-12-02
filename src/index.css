@@ -119,6 +119,13 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 
+  /* Slide-in animations start off-screen. Clip (not hide) horizontal overflow
+     so phones cannot scroll sideways and position: sticky keeps working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
   }
