@@ -43,7 +43,7 @@ export function VndlyStackSection() {
                 href={VNDLYSTACK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-sun px-7 py-3.5 font-semibold text-[#1A0B3B] transition-transform hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-[#1A0B3B] transition-transform hover:-translate-y-0.5"
               >
                 Visit VndlyStack
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

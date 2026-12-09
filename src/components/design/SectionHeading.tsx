@@ -28,7 +28,7 @@ export function SectionHeading({
       )}
     >
       <span className={dark ? "eyebrow-pill-dark" : "eyebrow-pill"}>
-        <span className={cn("h-1.5 w-1.5 rounded-full", dark ? "bg-sun" : "bg-accent")} />
+        <span className={cn("h-1.5 w-1.5 rounded-full", "bg-white")} />
         {eyebrow}
       </span>
       <h2

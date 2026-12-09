@@ -52,7 +52,7 @@ export function Footer() {
           </h2>
           <a
             href="#contact"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-sun px-8 py-4 font-semibold text-ink transition-transform hover:-translate-y-0.5"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-white hover:bg-primary/90 transition-transform hover:-translate-y-0.5"
           >
             Book a free call
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -85,7 +85,7 @@ export function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-ink hover:bg-sun transition-colors"
+                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-primary transition-colors"
                   aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5" />

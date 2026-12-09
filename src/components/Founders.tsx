@@ -80,7 +80,7 @@ export function Founders() {
             ))}
           </div>
 
-          <ScrollAnimation className="mt-12 flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-accent to-[hsl(290_80%_55%)] p-8 md:flex-row md:items-center">
+          <ScrollAnimation className="mt-12 flex flex-col items-start justify-between gap-6 rounded-3xl bg-primary p-8 md:flex-row md:items-center">
             <p className="max-w-2xl text-lg">
               <strong className="font-display">We've done it ourselves.</strong> We took our own idea, VndlyStack, from
               concept to a live, award-winning platform — and we bring that founder experience to your product.
