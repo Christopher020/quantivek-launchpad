@@ -19,19 +19,19 @@ const offers = [
   { title: "Tech audits", body: "An honest review of your code, infrastructure and costs, with a clear plan of what to fix first." },
 ];
 
-export function Founders() {
+export function Founders({ hideTopWave = false }: { hideTopWave?: boolean }) {
   return (
     <section id="founders" className="relative">
-      <Wave fromClass="bg-background" toClass="fill-ink" backClass="fill-accent/30" />
-      <div className="relative overflow-hidden bg-ink pb-24 pt-8 text-white md:pb-32">
+      {!hideTopWave && <Wave fromClass="bg-background" toClass="fill-ink" backClass="fill-accent/30" />}
+      <div className={`relative overflow-hidden bg-ink pb-24 text-white md:pb-32 ${hideTopWave ? "border-t border-white/10 pt-20 md:pt-24" : "pt-8"}`}>
         <SignalLines className="opacity-60" />
         <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             dark
-            eyebrow="For founders"
+            eyebrow="How we help"
             title={
               <>
-                You bring the idea. <span className="text-sun">We help you bring it to life.</span>
+                You have the idea. <span className="text-sun">We'll be the team that builds it.</span>
               </>
             }
             lead="Many great products never launch because the founder has no technical team. We work as your technical partner — from a rough idea to a live product with real users, and beyond."

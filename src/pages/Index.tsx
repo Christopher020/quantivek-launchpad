@@ -4,17 +4,16 @@ import { Capabilities } from "@/components/Capabilities";
 import { Marquee } from "@/components/design/Marquee";
 import { MotionConfig } from "framer-motion";
 import { Problems } from "@/components/Problems";
-import { Founders } from "@/components/Founders";
 import { VndlyStackSection } from "@/components/VndlyStackSection";
 import { Process } from "@/components/Process";
 import { PackagesSection } from "@/components/packages/PackagesSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { BlogSection } from "@/components/BlogSection";
-import { About } from "@/components/About";
 import { NewsletterSubscribe } from "@/components/NewsletterSubscribe";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { SEO } from "@/components/SEO";
+import { AboutTeaser } from "@/components/AboutTeaser";
 
 const Index = () => {
   return (
@@ -50,12 +49,11 @@ const Index = () => {
       <Marquee />
       <Problems />
       <Capabilities />
-      <Founders />
       <ProjectsSection />
       <VndlyStackSection />
       <Process />
       <PackagesSection />
-      <About />
+      <AboutTeaser />
       <BlogSection />
       <NewsletterSubscribe />
       <Contact />

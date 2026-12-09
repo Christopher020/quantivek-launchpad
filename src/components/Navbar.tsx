@@ -7,12 +7,12 @@ import quantivekIcon from "@/assets/quantivek-icon.png";
 import quantivekWordWhite from "@/assets/quantivek-word-white.png";
 
 const navLinks = [
-  { name: "Services", href: "#services" },
-  { name: "For Founders", href: "#founders" },
+  { name: "Services", href: "/#services" },
+  { name: "For Founders", href: "/founders" },
   { name: "Packages", href: "/packages" },
-  { name: "Work", href: "#work" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
+  { name: "Work", href: "/#work" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export function Navbar({ overDark = false }: { overDark?: boolean }) {
@@ -75,7 +75,7 @@ export function Navbar({ overDark = false }: { overDark?: boolean }) {
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
             <Button asChild className={"rounded-full bg-primary hover:bg-primary/90 text-white font-semibold px-6"}>
-              <a href="#contact">Book a Call</a>
+              <a href="/#contact">Book a Call</a>
             </Button>
           </div>
 
@@ -128,8 +128,8 @@ export function Navbar({ overDark = false }: { overDark?: boolean }) {
                   </a>
                 );
               })}
-              <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold w-full mt-2">
-                <a href="#contact" onClick={() => setIsOpen(false)}>
+              <Button asChild className="bg-primary hover:bg-primary/90 text-white font-semibold w-full mt-2">
+                <a href="/#contact" onClick={() => setIsOpen(false)}>
                   Book a Call
                 </a>
               </Button>

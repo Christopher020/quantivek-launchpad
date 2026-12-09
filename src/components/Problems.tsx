@@ -71,7 +71,7 @@ const problems: Problem[] = [
       "Set up on Google so local customers can find you",
     ],
     price: { value: `From ${formatTierPrice(lookbook).replace("from ", "")}`, note: `Typical delivery: ${lookbook.delivery}` },
-    primary: { label: "Book a free 30-minute call", href: "#contact" },
+    primary: { label: "Book a free 30-minute call", href: "/#contact" },
     secondary: { label: "See all packages", href: "/packages", route: true },
   },
   {
@@ -85,7 +85,7 @@ const problems: Problem[] = [
       "Staff accounts, so you know who did what",
     ],
     price: { value: "Fixed quote in 48 hours", note: "After a free call where we map how your business runs" },
-    primary: { label: "Book a free 30-minute call", href: "#contact" },
+    primary: { label: "Book a free 30-minute call", href: "/#contact" },
   },
   {
     id: "idea",
@@ -101,8 +101,8 @@ const problems: Problem[] = [
       value: `MVP Sprint ${formatTierPrice(mvp)}`,
       note: `${mvp.delivery}. Not sure yet? Start with a Technical Audit at ${formatTierPrice(audit)}.`,
     },
-    primary: { label: "Talk to us about your idea", href: "#contact" },
-    secondary: { label: "How we work with founders", href: "#founders" },
+    primary: { label: "Talk to us about your idea", href: "/#contact" },
+    secondary: { label: "How we work with founders", href: "/founders", route: true },
   },
   {
     id: "school",
@@ -115,7 +115,7 @@ const problems: Problem[] = [
       "Records you can search in seconds",
     ],
     price: { value: formatTierPrice(admissions), note: `Typical delivery: ${admissions.delivery}` },
-    primary: { label: "Book a free 30-minute call", href: "#contact" },
+    primary: { label: "Book a free 30-minute call", href: "/#contact" },
     secondary: { label: "See school packages", href: "/packages/education", route: true },
   },
   {
@@ -129,7 +129,7 @@ const problems: Problem[] = [
       "Monitoring, so problems are fixed before you notice",
     ],
     price: { value: formatTierPrice(network).replace(/^from/, "From"), note: `Typical delivery: ${network.delivery}` },
-    primary: { label: "Book a site visit", href: "#contact" },
+    primary: { label: "Book a site visit", href: "/#contact" },
     secondary: { label: "See infrastructure packages", href: "/packages/infrastructure", route: true },
   },
 ];
