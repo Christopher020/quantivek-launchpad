@@ -108,7 +108,7 @@ export function Capabilities() {
               </Link>
             ))}
             {active === "software" && (
-              <a href="#founders" className="group flex flex-col justify-between bg-ink p-8 text-white">
+              <a href="/founders" className="group flex flex-col justify-between bg-ink p-8 text-white">
                 <span className="eyebrow-pill-dark self-start">New idea?</span>
                 <div>
                   <h3 className="mt-6 font-display text-xl font-semibold">Building a startup?</h3>

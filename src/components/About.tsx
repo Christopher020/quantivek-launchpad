@@ -40,7 +40,7 @@ export function About() {
       <div className="container mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <div>
           <SectionHeading
-            eyebrow="About Quantivek"
+            eyebrow="Who we are"
             title="We build the software that runs your business — and keep it running."
             className="mb-6 md:mb-6"
           />

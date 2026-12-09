@@ -9,13 +9,13 @@ const footerLinks = [
   {
     title: "Company",
     links: [
-      { name: "About", href: "#about" },
-      { name: "Services", href: "#services" },
-      { name: "For Founders", href: "#founders" },
-      { name: "VndlyStack", href: "#product" },
+      { name: "About", href: "/about" },
+      { name: "Services", href: "/#services" },
+      { name: "For Founders", href: "/founders" },
+      { name: "VndlyStack", href: "/#product" },
       { name: "Packages", href: "/packages" },
-      { name: "Work", href: "#work" },
-      { name: "Contact", href: "#contact" },
+      { name: "Work", href: "/#work" },
+      { name: "Contact", href: "/#contact" },
     ],
   },
   {
@@ -51,7 +51,7 @@ export function Footer() {
             Have a project or an idea? <span className="text-sun">Let's talk.</span>
           </h2>
           <a
-            href="#contact"
+            href="/#contact"
             className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-white hover:bg-primary/90 transition-transform hover:-translate-y-0.5"
           >
             Book a free call
@@ -61,7 +61,7 @@ export function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <a href="#" className="mb-5 flex items-center gap-2.5">
+            <a href="/" className="mb-5 flex items-center gap-2.5">
               <img src={quantivekIcon} alt="" className="h-10 w-auto" />
               <img src={quantivekWordWhite} alt="Quantivek" className="h-4 w-auto" />
             </a>
