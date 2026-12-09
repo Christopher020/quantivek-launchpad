@@ -137,7 +137,7 @@ const problems: Problem[] = [
 function CtaLink({ cta, variant }: { cta: Cta; variant: "primary" | "secondary" }) {
   const className =
     variant === "primary"
-      ? "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-sun px-6 py-3 font-semibold text-ink transition-transform hover:-translate-y-0.5"
+      ? "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-3 font-semibold text-white hover:bg-primary/90 transition-transform hover:-translate-y-0.5"
       : "group inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline";
   const Icon = cta.external ? ArrowUpRight : ArrowRight;
   const icon = <Icon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />;

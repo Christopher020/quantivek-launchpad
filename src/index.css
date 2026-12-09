@@ -5,104 +5,64 @@
 /* Font faces are loaded from a <link> in index.html — see the note there. */
 
 @layer base {
-  :root {
-    --background: 210 20% 98%;
-    --foreground: 222 47% 11%;
+  /*
+    Quantivek identity (Dec 2026): Aventro-style dark navy canvas, one brand
+    colour taken from the logo mark (#5A01B3). The site is dark-only, so :root
+    and .dark carry the same palette and every dark: variant still applies.
+  */
+  :root,
+  .dark {
+    --background: 220 57% 8%;          /* #091121 navy canvas */
+    --foreground: 210 40% 96%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card: 220 37% 13%;               /* #151d2d surface */
+    --card-foreground: 210 40% 96%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover: 220 37% 13%;
+    --popover-foreground: 210 40% 96%;
 
-    --primary: 270 100% 50%;
+    --primary: 270 99% 35%;            /* #5A01B3 logo purple — buttons, fills */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 220 33% 16%;
+    --secondary-foreground: 210 40% 96%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 220 33% 16%;
+    --muted-foreground: 215 22% 70%;
 
-    --accent: 270 100% 50%;
+    --accent: 270 99% 35%;             /* logo purple for fills; text uses --brand-light */
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 230 65% 25%;
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
+    --ring: 270 90% 70%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
 
-    /* Brand surfaces shared with VndlyStack */
-    --ink: 262 72% 9%;
-    --lilac: 266 100% 97%;
-    --sun: 44 100% 68%;
+    /* Brand surfaces */
+    --ink: 222 62% 6%;                 /* deepest navy — hero, footer bands */
+    --lilac: 220 45% 11%;              /* alternate section surface */
+    --sun: 270 100% 82%;               /* light logo-purple highlight (replaces amber) */
+    --brand-light: 270 92% 74%;        /* readable logo purple on navy */
 
-    /* Custom tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(270 100% 50%) 0%, hsl(280 90% 60%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(270 100% 50%) 0%, hsl(290 80% 60%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(210 20% 98%) 0%, hsl(220 30% 95%) 100%);
-    --shadow-soft: 0 4px 20px -4px hsl(230 65% 25% / 0.1);
-    --shadow-card: 0 8px 30px -8px hsl(230 65% 25% / 0.12);
-    --shadow-glow: 0 0 40px -10px hsl(270 100% 50% / 0.3);
+    --gradient-primary: linear-gradient(135deg, hsl(270 99% 35%) 0%, hsl(270 90% 52%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(270 92% 74%) 0%, hsl(270 100% 84%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(222 62% 6%) 0%, hsl(220 57% 8%) 100%);
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.35);
+    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 40px -10px hsl(270 99% 45% / 0.55);
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
-
-    --card: 222 47% 9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222 47% 9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222 47% 11%;
-
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 270 100% 60%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 212 27% 84%;
-
-    --gradient-primary: linear-gradient(135deg, hsl(270 100% 60%) 0%, hsl(280 90% 70%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(270 100% 60%) 0%, hsl(290 80% 70%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(222 47% 6%) 0%, hsl(222 47% 10%) 100%);
-    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
-    --shadow-card: 0 8px 30px -8px hsl(0 0% 0% / 0.4);
-    --shadow-glow: 0 0 40px -10px hsl(270 100% 60% / 0.4);
-
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-background: 220 57% 8%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 270 99% 35%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 220 33% 16%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 220 30% 20%;
+    --sidebar-ring: 270 90% 70%;
   }
 }
 
@@ -131,6 +91,18 @@
   }
 }
 
+@layer utilities {
+  /* Logo purple is too dark for text on navy; text-accent uses the light tint. */
+  .text-accent { color: hsl(var(--brand-light)); }
+  .text-primary { color: hsl(var(--brand-light)); }
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(220 40% 14%) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(220 40% 14%) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
 @layer components {
   .gradient-text {
     @apply bg-clip-text text-transparent;
@@ -147,11 +119,11 @@
   }
 
   .eyebrow-pill {
-    @apply inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-accent;
+    @apply inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white;
   }
 
   .eyebrow-pill-dark {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-sun;
+    @apply inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white;
   }
 
   .grain {

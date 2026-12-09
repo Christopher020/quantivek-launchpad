@@ -22,10 +22,10 @@ export function SignalLines({ className }: { className?: string }) {
     >
       <defs>
         <linearGradient id="signal-stroke" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0%" stopColor="hsl(270 100% 70%)" stopOpacity="0" />
-          <stop offset="35%" stopColor="hsl(270 100% 72%)" />
-          <stop offset="70%" stopColor="hsl(44 100% 68%)" />
-          <stop offset="100%" stopColor="hsl(44 100% 68%)" stopOpacity="0" />
+          <stop offset="0%" stopColor="hsl(270 99% 45%)" stopOpacity="0" />
+          <stop offset="35%" stopColor="hsl(270 92% 62%)" />
+          <stop offset="70%" stopColor="hsl(270 100% 84%)" />
+          <stop offset="100%" stopColor="hsl(270 100% 84%)" stopOpacity="0" />
         </linearGradient>
       </defs>
       <g className={reduce ? undefined : "animate-drift"}>
