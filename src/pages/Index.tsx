@@ -5,6 +5,7 @@ import { Marquee } from "@/components/design/Marquee";
 import { MotionConfig } from "framer-motion";
 import { Problems } from "@/components/Problems";
 import { VndlyStackSection } from "@/components/VndlyStackSection";
+import { QvekSection } from "@/components/QvekSection";
 import { Process } from "@/components/Process";
 import { PackagesSection } from "@/components/packages/PackagesSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
@@ -50,6 +51,7 @@ const Index = () => {
       <Problems />
       <Capabilities />
       <ProjectsSection />
+      <QvekSection />
       <VndlyStackSection />
       <Process />
       <PackagesSection />

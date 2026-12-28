@@ -8,6 +8,7 @@ import quantivekWordWhite from "@/assets/quantivek-word-white.png";
 
 const navLinks = [
   { name: "Services", href: "/#services" },
+  { name: "QVEK", href: "/qvek" },
   { name: "For Founders", href: "/founders" },
   { name: "Packages", href: "/packages" },
   { name: "Work", href: "/#work" },
@@ -54,7 +55,7 @@ export function Navbar({ overDark = false }: { overDark?: boolean }) {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => {
               const className = dark
                 ? "text-white/75 hover:text-white transition-colors font-medium"
@@ -73,14 +74,14 @@ export function Navbar({ overDark = false }: { overDark?: boolean }) {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <Button asChild className={"rounded-full bg-primary hover:bg-primary/90 text-white font-semibold px-6"}>
               <a href="/#contact">Book a Call</a>
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className={`flex md:hidden items-center gap-2 ${dark ? "[&_button]:text-white [&_svg]:text-white [&_button:hover]:bg-white/10" : ""}`}>
+          <div className={`flex lg:hidden items-center gap-2 ${dark ? "[&_button]:text-white [&_svg]:text-white [&_button:hover]:bg-white/10" : ""}`}>
             <Button
               variant="ghost"
               size="icon"
@@ -102,7 +103,7 @@ export function Navbar({ overDark = false }: { overDark?: boolean }) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-background border-b border-border"
+            className="lg:hidden bg-background border-b border-border max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)] overflow-y-auto"
           >
             <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
               {navLinks.map((link) => {

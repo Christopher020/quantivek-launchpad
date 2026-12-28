@@ -6,6 +6,11 @@
 
 - [Home](/): Quantivek overview, services, projects, and contact.
 
+## Products
+
+- [QVEK](/qvek): Business software for owners still running on notebooks and WhatsApp. Orders, payments, stock, staff and customers in one place, with set-ups for 21 kinds of business. Live at https://enterprise.quantivek.com
+- [VndlyStack](/#product): Online stores for people who sell on Instagram, WhatsApp and X.
+
 ## Services
 
 - [Web Applications](/services/web-applications): Custom dashboards, e-commerce, and PWAs built with modern stacks.
