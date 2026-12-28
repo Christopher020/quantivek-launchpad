@@ -16,6 +16,7 @@ import PackageDetail from "./pages/PackageDetail";
 import ContactEnquiry from "./pages/ContactEnquiry";
 import AboutPage from "./pages/AboutPage";
 import FoundersPage from "./pages/FoundersPage";
+import QvekPage from "./pages/QvekPage";
 import ScrollToTop from "./components/ScrollToTop";
 import { BackToTop } from "./components/BackToTop";
 
@@ -39,6 +40,7 @@ const App = () => (
             <Route path="/contact" element={<ContactEnquiry />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/founders" element={<FoundersPage />} />
+            <Route path="/qvek" element={<QvekPage />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<AdminDashboard />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

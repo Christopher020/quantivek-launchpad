@@ -84,8 +84,9 @@ const problems: Problem[] = [
       "Daily sales and stock reports you can trust",
       "Staff accounts, so you know who did what",
     ],
-    price: { value: "Fixed quote in 48 hours", note: "After a free call where we map how your business runs" },
-    primary: { label: "Book a free 30-minute call", href: "/#contact" },
+    price: { value: "Ready to use: QVEK", note: "Our own system, already set up for shops, pharmacies, laundries, workshops and more" },
+    primary: { label: "See QVEK", href: "/qvek", route: true },
+    secondary: { label: "Need something custom? Book a free call", href: "/#contact" },
   },
   {
     id: "idea",

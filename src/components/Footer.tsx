@@ -12,6 +12,7 @@ const footerLinks = [
       { name: "About", href: "/about" },
       { name: "Services", href: "/#services" },
       { name: "For Founders", href: "/founders" },
+      { name: "QVEK", href: "/qvek" },
       { name: "VndlyStack", href: "/#product" },
       { name: "Packages", href: "/packages" },
       { name: "Work", href: "/#work" },
